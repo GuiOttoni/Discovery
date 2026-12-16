@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Discovery">
+  <rect width="256" height="256" rx="44" fill="#fafafa"/>
+  <g stroke="#c4161f" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M128 128 L52 70 M128 128 L206 62 M128 128 L58 196 M128 128 L204 186 M52 70 L58 196 M206 62 L204 186"/>
+  </g>
+  <g fill="#c4161f">
+    <circle cx="52" cy="70" r="17"/><circle cx="206" cy="62" r="17"/>
+    <circle cx="58" cy="196" r="17"/><circle cx="204" cy="186" r="17"/>
+  </g>
+  <circle cx="128" cy="128" r="46" fill="none" stroke="#b8860b" stroke-width="9"/>
+  <circle cx="128" cy="128" r="22" fill="#b8860b"/>
+  <path d="M128 66 V84 M128 172 V190 M66 128 H84 M172 128 H190" stroke="#b8860b" stroke-width="9" stroke-linecap="round"/>
+</svg>

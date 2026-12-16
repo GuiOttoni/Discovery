@@ -1,0 +1,11 @@
+{
+  "name": "discovery",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Onboarding multi-repo com evidencia arquivo:linha, para Claude Code, GitHub Copilot e Antigravity.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:GuiOttoni/Discovery",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test tests/*.test.mjs", "sync": "node scripts/sync-agents.mjs" }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "discovery",
+  "owner": { "name": "GuiOttoni" },
+  "metadata": { "description": "Discovery: contexto amplo de uma empresa (multi-repo) com evidência em tudo." },
+  "plugins": [
+    {
+      "name": "discovery",
+      "source": "./",
+      "description": "Descobre, escaneia, mapeia e documenta os repositórios de uma empresa; gera pacote de contexto com evidência arquivo:linha.",
+      "version": "0.2.0",
+      "category": "documentation"
+    }
+  ]
+}

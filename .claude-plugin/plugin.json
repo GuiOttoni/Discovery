@@ -1,0 +1,10 @@
+{
+  "name": "discovery",
+  "version": "0.2.0",
+  "description": "Entrou numa empresa e precisa de contexto amplo rápido? Pergunta onde estão os repositórios, MCPs, locais e arquivos de apoio, e então descobre, escaneia, mapeia e documenta (grafo de serviços, catálogo Backstage, C4, DER, ADRs inferidos, runbooks) com evidência arquivo:linha em tudo. Gera um pacote de contexto e uma página HTML de leitura.",
+  "author": { "name": "GuiOttoni" },
+  "homepage": "https://github.com/GuiOttoni/Discovery",
+  "repository": "https://github.com/GuiOttoni/Discovery",
+  "license": "MIT",
+  "keywords": ["onboarding", "discovery", "multi-repo", "architecture", "c4", "backstage", "adr", "documentation"]
+}

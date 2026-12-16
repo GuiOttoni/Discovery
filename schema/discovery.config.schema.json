@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "discovery.config.json (resposta da entrevista)",
+  "type": "object",
+  "properties": {
+    "schema": { "const": "discovery.config/1" },
+    "empresa": { "type": "string" },
+    "reposRoot": { "type": "string", "description": "pasta com os repositórios (a)" },
+    "citationBase": { "type": "string", "description": "base das citações repo/arquivo:linha; preenchida pelo inventory" },
+    "modo": { "enum": ["somente-metadados", "codigo-permitido"] },
+    "politicaDados": { "type": "object", "properties": { "enviarTrechosDeCodigo": { "type": "boolean" }, "segredosOuPII": { "enum": ["sim", "nao", "desconhecido"] }, "confirmadoPeloUsuario": { "type": "boolean" } } },
+    "mcps": { "type": "array", "description": "(b) MCPs nomeados", "items": { "type": "object", "properties": { "nome": { "type": "string" }, "tipo": { "enum": ["banco", "git", "wiki", "tracker", "outro"] }, "modo": { "const": "somente-leitura" }, "somenteMetadados": { "type": "boolean" }, "role": { "type": "string", "description": "login usado, sem senha" } } } },
+    "locais": { "type": "array", "description": "(c) locais além dos repos", "items": { "type": "string" } },
+    "arquivosDeContexto": { "type": "array", "description": "(d) arquivos de ajuda", "items": { "type": "string" } },
+    "paralelismo": { "type": "integer", "minimum": 1, "default": 3 }
+  }
+}

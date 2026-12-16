@@ -1,0 +1,6 @@
+{
+  "tables": [
+    { "name": "customers", "columns": [ { "name": "id", "type": "uuid", "pk": true }, { "name": "email", "type": "text", "unique": true } ] },
+    { "name": "invoices", "columns": [ { "name": "id", "type": "uuid", "pk": true }, { "name": "customer_id", "type": "uuid", "fk": "customers.id", "nullable": false }, { "name": "total", "type": "numeric" } ] }
+  ]
+}

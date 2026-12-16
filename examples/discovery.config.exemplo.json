@@ -1,0 +1,12 @@
+{
+  "schema": "discovery.config/1",
+  "empresa": "Acme",
+  "reposRoot": "F:/trabalho/acme",
+  "citationBase": "F:/trabalho/acme",
+  "modo": "somente-metadados",
+  "politicaDados": { "enviarTrechosDeCodigo": false, "segredosOuPII": "desconhecido", "confirmadoPeloUsuario": false },
+  "mcps": [ { "nome": "dbhub", "tipo": "banco", "modo": "somente-leitura", "somenteMetadados": true, "role": "discovery_ro@replica" } ],
+  "locais": ["F:/trabalho/acme-docs", "F:/trabalho/acme/platform/k8s"],
+  "arquivosDeContexto": ["README.md", "CODEOWNERS", "docker-compose.yml", "openapi.yaml", "docs/adr/"],
+  "paralelismo": 3
+}

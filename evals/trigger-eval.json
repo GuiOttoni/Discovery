@@ -1,0 +1,22 @@
+[
+  { "query": "comecei hoje numa empresa nova e tem 25 repositórios em D:/work/empresa. preciso entender tudo rápido, quem chama quem, onde ficam os bancos. por onde começo?", "should_trigger": true },
+  { "query": "faz um onboarding técnico dessa pasta de repos e gera um contexto que eu possa dar pro Claude usar nas próximas tarefas", "should_trigger": true },
+  { "query": "mapeia os microserviços que tenho em D:/work/plataforma: filas, bancos, dependências entre eles, e gera o catalog-info.yaml do backstage de cada um", "should_trigger": true },
+  { "query": "documenta a arquitetura que já existe nesses repositórios, com ADRs retroativos e runbooks, mas sem inventar nada que não esteja no código", "should_trigger": true },
+  { "query": "quero um C4 e um DER do sistema legado da empresa, a partir dos repos e do banco postgres (tenho o dbhub configurado), só leitura", "should_trigger": true },
+  { "query": "entrei no time de pagamentos e ninguém me explicou nada. descobre o que os serviços fazem e quem são os donos pelo CODEOWNERS", "should_trigger": true },
+  { "query": "gera um glossário de domínio e um 'como rodar tudo local' olhando todos os docker-compose e k8s da empresa", "should_trigger": true },
+  { "query": "atualiza o contexto da empresa que gerei mês passado, só o que mudou nos repos", "should_trigger": true },
+  { "query": "preciso de um pacote de contexto da empresa (CONTEXT.md e um trecho pro CLAUDE.md) e talvez uma wiki navegável com opendeepwiki", "should_trigger": true },
+  { "query": "faz o discovery dos repos da empresa antes de eu começar a mexer, verifica segredos primeiro", "should_trigger": true },
+  { "query": "documenta esse arquivo utils.ts, adiciona JSDoc nas funções", "should_trigger": false },
+  { "query": "planeja uma feature de login social no meu app, com roadmap e decisões de arquitetura", "should_trigger": false },
+  { "query": "roda o gitleaks nesse repo e me diz se tem segredo, só isso", "should_trigger": false },
+  { "query": "escreve o README do meu projeto pessoal explicando como instalar e rodar", "should_trigger": false },
+  { "query": "por que esse endpoint retorna 500? olha o stack trace e conserta", "should_trigger": false },
+  { "query": "gera um diagrama de sequência Mermaid do fluxo de checkout que acabei de descrever", "should_trigger": false },
+  { "query": "como funciona a arquitetura do Kubernetes? explica pods, services e ingress", "should_trigger": false },
+  { "query": "resume o que esse repositório único faz, quero só um parágrafo", "should_trigger": false },
+  { "query": "cria as tabelas do banco do meu novo sistema e o DER do que eu ainda vou construir", "should_trigger": false },
+  { "query": "configura o MCP do dbhub no meu .mcp.json para eu consultar o banco local", "should_trigger": false }
+]

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discovery</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--panel2:#eef0f5;--line:#d9dde7;--line2:#bcc3d3;--tx:#2a3042;--mut:#677089;--hi:#12161f;--acc:#b4545c;--acc2:#8a3c43;--ok:#2f7d57;--warn:#a8721a;--bad:#b23b3b;--mono:ui-monospace,Consolas,Menlo,monospace;--shadow:0 1px 2px rgba(20,25,40,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--panel:#1b1f2a;--panel2:#232836;--line:#2c3243;--line2:#3b4359;--tx:#c9cfdd;--mut:#8b93a8;--hi:#eef0f6;--acc:#d9868c;--acc2:#e3a3a8;--ok:#6fbf93;--warn:#d6a94f;--bad:#e07a7a;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,Segoe UI,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;color:var(--hi)}header .sub{color:var(--mut);font-size:12.5px}
+#busca{margin-left:auto;min-width:260px;background:var(--panel2);border:1px solid var(--line2);color:var(--hi);border-radius:7px;padding:7px 11px;font:inherit}
+nav{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto}
+nav button{background:none;border:1px solid transparent;color:var(--mut);padding:6px 12px;border-radius:7px;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
+nav button:hover{color:var(--hi);background:var(--panel2)}nav button[aria-selected=true]{color:var(--acc);background:var(--panel2);border-color:var(--acc)}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+h2{margin:0 0 10px;font-size:17px;color:var(--hi)}h3{margin:18px 0 6px;font-size:14.5px;color:var(--hi)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:10px;padding:10px 13px}.kpi b{display:block;font-size:22px;color:var(--hi)}.kpi span{color:var(--mut);font-size:12px}
+.muted{color:var(--mut)}.warn{background:var(--panel2);border-left:3px solid var(--warn);padding:8px 12px;border-radius:6px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:44px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
+code,.mono{font-family:var(--mono);font-size:12.5px}code{background:var(--panel2);padding:1px 5px;border-radius:4px;color:var(--acc2)}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-family:var(--mono);font-size:12.5px;margin:8px 0}
+input,select{background:var(--panel);color:var(--hi);border:1px solid var(--line2);border-radius:7px;padding:6px 10px;font:inherit}
+button.b,.chips button{background:var(--panel);border:1px solid var(--line2);color:var(--tx);border-radius:99px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.8px;font-weight:600}
+button.b{border-radius:6px}button.b:hover,.chips button:hover{border-color:var(--acc);color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--panel2)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--line2);font-size:11.5px;color:var(--mut);margin-right:4px}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+.ev{background:var(--panel2);border:1px solid var(--line2);color:var(--acc2);border-radius:5px;padding:0 6px;font-family:var(--mono);font-size:12px;cursor:pointer;margin:1px 2px}
+.ev:hover{border-color:var(--acc)}
+.split{display:grid;grid-template-columns:260px 1fr;gap:16px}@media(max-width:800px){.split{grid-template-columns:1fr}}
+.list button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--tx);padding:6px 9px;border-radius:7px;cursor:pointer;font:inherit}
+.list button:hover{background:var(--panel2)}.list button[aria-current=true]{background:var(--panel2);border-color:var(--acc);color:var(--acc)}
+.md h1{font-size:20px;color:var(--hi)}.md h2{font-size:16.5px;margin-top:20px}.md h3{font-size:14.5px}.md ul,.md ol{padding-left:22px}.md blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line2);color:var(--mut)}
+.mmv{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.mmv .tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.mmv .zpct{font-family:var(--mono);font-size:12px;color:var(--acc);min-width:46px;text-align:center}
+.mmv .stage{position:relative;height:max(560px,68vh);overflow:hidden;cursor:grab;touch-action:none;background:var(--panel)}.mmv .stage.drag{cursor:grabbing}
+.mmv .canvas{position:absolute;left:0;top:0;transform-origin:0 0}.mmv .insp{padding:9px 14px;border-top:1px solid var(--line);background:var(--panel2);min-height:44px;font-size:13px}
+.mmv:fullscreen{display:flex;flex-direction:column;background:var(--panel)}.mmv:fullscreen .stage{flex:1;height:auto}
+.mmv .node,.mmv .cluster{cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+#modal[hidden]{display:none}#modal .box{background:var(--panel);border:1px solid var(--line2);border-radius:12px;max-width:860px;width:100%;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#modal .x{float:right}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin:4px 0}.bar i{display:block;height:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Discovery</h1><span class="sub" id="meta"></span>
+  <input id="busca" type="search" placeholder="Buscar em tudo (serviços, fatos, documentos)…" aria-label="Buscar">
+</header>
+<nav id="tabs" role="tablist" aria-label="Seções"></nav>
+<main id="view"></main>
+<div id="modal" hidden role="dialog" aria-modal="true"><div class="box" id="modalbox"></div></div>
+
+<!-- Dados do workspace (JSON). Escapado: nenhum "<" literal entra aqui. -->
+<script type="application/json" id="dados">__DISCOVERY_DATA__</script>
+
+<script type="module">
+// Mermaid por CDN (precisa de internet). securityLevel 'strict': rótulos vêm de repositórios e não são confiáveis.
+try {
+  const m = (await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+  m.initialize({ startOnLoad: false, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'neutral', flowchart: { htmlLabels: false } });
+  window.__mm = m;
+} catch (e) { window.__mmErr = String(e); }
+window.dispatchEvent(new Event('mm-ready'));
+</script>
+
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('dados').textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nodes = D.graph?.nodes ?? [], edges = D.graph?.edges ?? [];
+const byId = new Map(nodes.map((n) => [n.id, n]));
+const factRepos = D.facts ?? [];
+const factsAll = factRepos.flatMap((r) => (r.facts ?? []).map((f) => ({ ...f, _repo: r.repo })));
+const secRepos = D.secrets ?? [];
+const cfg = D.config ?? {};
+
+// índice de evidência "arquivo:linha" -> trecho (quando o modo permitiu guardar trechos)
+const evIdx = new Map();
+const addEv = (file, line, snip) => { const k = `${file}:${line}`; if (!evIdx.has(k) || (!evIdx.get(k) && snip)) evIdx.set(k, snip || ''); };
+nodes.forEach((n) => (n.evidence ?? []).forEach((e) => addEv(e.file, e.line, e.snippet)));
+edges.forEach((e) => (e.evidence ?? []).forEach((x) => addEv(x.file, x.line, x.snippet)));
+factsAll.forEach((f) => addEv(`${f._repo}/${f.file}`, f.line, f.snippet));
+
+const evChip = (ref) => `<button class="ev" data-ev="${esc(ref)}" title="Ver evidência">${esc(ref)}</button>`;
+const evList = (arr) => (arr ?? []).map((e) => evChip(`${e.file}:${e.line}`)).join('') || '<span class="muted">sem evidência</span>';
+const fmt = (n) => Number(n || 0).toLocaleString('pt-BR');
+
+// ---------- markdown mínimo e seguro (escapa tudo antes) ----------
+function mdInline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, (m, c) => (/^[^\s:]+:\d+$/.test(c) ? `<button class="ev" data-ev="${c}">${c}</button>` : `<code>${c}</code>`));
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+function md(src) {
+  const L = String(src ?? '').replace(/\r/g, '').split('\n'); let h = '', i = 0, para = [], list = null;
+  const flushP = () => { if (para.length) { h += `<p>${mdInline(para.join(' '))}</p>`; para = []; } };
+  const flushL = () => { if (list) { h += `</${list}>`; list = null; } };
+  while (i < L.length) {
+    const ln = L[i];
+    if (/^\s*<!--.*-->\s*$/.test(ln)) { i++; continue; }
+    if (/^```/.test(ln)) { flushP(); flushL(); const buf = []; i++; while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]); i++; h += `<pre>${esc(buf.join('\n'))}</pre>`; continue; }
+    if (/^\|/.test(ln) && /^\|?\s*:?-{2,}/.test(L[i + 1] ?? '')) {
+      flushP(); flushL(); const row = (r) => r.replace(/^\||\|\s*$/g, '').split('|').map((c) => c.trim());
+      const head = row(ln); i += 2; const rows = [];
+      while (i < L.length && /^\|/.test(L[i])) rows.push(row(L[i++]));
+      h += `<table><thead><tr>${head.map((c) => `<th>${mdInline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${mdInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; continue;
+    }
+    let m;
+    if ((m = ln.match(/^(#{1,4})\s+(.*)/))) { flushP(); flushL(); h += `<h${m[1].length}>${mdInline(m[2])}</h${m[1].length}>`; i++; continue; }
+    if ((m = ln.match(/^\s*([-*]|\d+\.)\s+(.*)/))) { flushP(); const t = /\d/.test(m[1]) ? 'ol' : 'ul'; if (list !== t) { flushL(); h += `<${t}>`; list = t; } h += `<li>${mdInline(m[2])}</li>`; i++; continue; }
+    if (/^>\s?/.test(ln)) { flushP(); flushL(); h += `<blockquote>${mdInline(ln.replace(/^>\s?/, ''))}</blockquote>`; i++; continue; }
+    if (/^\s*$/.test(ln)) { flushP(); flushL(); i++; continue; }
+    flushL(); para.push(ln.trim()); i++;
+  }
+  flushP(); flushL(); return `<div class="md">${h}</div>`;
+}
+
+// ---------- modal de evidência / detalhe ----------
+function abrirModal(html) { $('#modalbox').innerHTML = `<button class="b x" data-close>Fechar ✕</button>${html}`; $('#modal').hidden = false; $('#modalbox button.x').focus(); }
+function fechar() { $('#modal').hidden = true; }
+function mostrarEvid(ref) {
+  const k = ref.replace(/&amp;/g, '&');
+  const snip = evIdx.get(k);
+  const modo = cfg.modo === 'somente-metadados';
+  abrirModal(`<h2>Evidência</h2><p><code>${esc(k)}</code> <button class="b" data-copy="${esc(k)}">Copiar caminho</button></p>
+    ${snip ? `<pre>${esc(snip)}</pre>` : `<p class="muted">${modo ? 'Modo somente-metadados: o trecho de código não foi guardado. Abra o arquivo no repositório.' : 'Trecho não disponível neste pacote. Abra o arquivo no repositório.'}</p>`}
+    <p class="muted">O caminho é relativo à pasta que contém os repositórios escaneados.</p>`);
+}
+
+// ---------- abas ----------
+const TABS = [];
+const addTab = (id, nome, fn, ok = true) => { if (ok) TABS.push({ id, nome, fn }); };
+const typeLabel = { service: 'serviço', library: 'biblioteca', test: 'teste', queue: 'fila', exchange: 'exchange', database: 'banco', broker: 'broker' };
+const typeColor = { service: '#b4545c', library: '#7a86a8', test: '#98a0b4', queue: '#c68b2c', exchange: '#c68b2c', database: '#3d8c6a', broker: '#c68b2c' };
+
+function geral() {
+  const cnt = (t) => nodes.filter((n) => n.type === t).length;
+  const sec = secRepos.reduce((a, r) => a + (r.findings?.length ?? 0), 0);
+  const kp = [['Repositórios', D.inventory?.repos?.length ?? 0], ['Componentes', cnt('service')], ['Bibliotecas', cnt('library')], ['Filas e exchanges', cnt('queue') + cnt('exchange')], ['Bancos', cnt('database')], ['Dependências', edges.length], ['Fatos extraídos', factsAll.length], ['Achados de segredo', sec]];
+  let h = `<div class="kpis">${kp.map(([k, v]) => `<div class="kpi"><b>${fmt(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
+  if (cfg.modo === 'somente-metadados') h += '<div class="warn">Modo <b>somente-metadados</b>: nenhum trecho de código foi guardado. As evidências mostram só <code>arquivo:linha</code>.</div>';
+  const unresolved = (D.graph?.unresolved?.length ?? 0);
+  if (unresolved) h += `<div class="warn">${unresolved} referência(s) não resolvida(s) no grafo. Veja a aba Dependências.</div>`;
+  for (const r of D.inventory?.repos ?? []) {
+    const tot = Object.values(r.languages ?? {}).reduce((a, b) => a + b, 0) || 1; const pal = ['#b4545c', '#c68b2c', '#3d8c6a', '#5b7ac0', '#8a6bb5', '#98a0b4'];
+    const langs = Object.entries(r.languages ?? {}).sort((a, b) => b[1] - a[1]);
+    h += `<div class="card"><b>${esc(r.name)}</b> <span class="muted">${esc(r.branch ?? '')} · ${esc((r.head ?? '').slice(0, 8))} · ${fmt(r.fileCount)} arquivos</span>
+      <div class="bar">${langs.map(([l, n], k) => `<i style="width:${(n / tot) * 100}%;background:${pal[k % pal.length]}" title="${esc(l)}: ${n}"></i>`).join('')}</div>
+      <span class="muted">${langs.map(([l, n]) => `${esc(l)} ${n}`).join(' · ')}</span>
+      ${(r.remotes ?? []).map((x) => `<div class="muted">${esc(x.name)}: ${esc(x.url)}</div>`).join('')}</div>`;
+  }
+  return h + `<div class="card">${D.context?.md ? md(D.context.md) : '<span class="muted">Sem CONTEXT.md. Rode <code>context-pack</code>.</span>'}</div>`;
+}
+
+let mmUid = 0;
+function diagramas() {
+  const list = D.diagrams ?? []; if (!list.length) return '<p class="muted">Sem diagramas. Rode <code>graph</code>.</p>';
+  const cur = Math.min(S.diag ?? 0, list.length - 1);
+  setTimeout(() => montarDiagrama($('#dgHost'), list[cur].src), 0);
+  return `<div class="chips">${list.map((d, i) => `<button data-diag="${i}" aria-pressed="${i === cur}">${esc(d.name)}</button>`).join('')}</div><div id="dgHost"></div>
+    <details class="card"><summary>Código Mermaid</summary><pre>${esc(list[cur].src)}</pre></details>`;
+}
+function montarDiagrama(host, src) {
+  host.innerHTML = `<div class="mmv"><div class="tb"><button class="b" data-a="out" aria-label="Diminuir zoom">－</button><span class="zpct">100%</span><button class="b" data-a="in" aria-label="Aumentar zoom">＋</button>
+    <button class="b" data-a="fit">Ajustar</button><button class="b" data-a="100">100%</button><button class="b" data-a="fs">⛶ Tela cheia</button><span class="muted">Ctrl + roda = zoom · arraste = mover · clique = inspecionar</span></div>
+    <div class="stage"><div class="canvas"></div></div><div class="insp muted">Clique em um bloco para ver detalhes e evidência.</div></div>`;
+  const stage = $('.stage', host), canvas = $('.canvas', host), insp = $('.insp', host), st = { x: 0, y: 0, k: 1 };
+  const apply = () => { canvas.style.transform = `translate(${st.x}px,${st.y}px) scale(${st.k})`; $('.zpct', host).textContent = Math.round(st.k * 100) + '%'; };
+  const size = () => { const svg = canvas.querySelector('svg'); if (!svg) return [1, 1]; const vb = svg.viewBox?.baseVal; return vb && vb.width ? [vb.width, vb.height] : [svg.getBoundingClientRect().width, svg.getBoundingClientRect().height]; };
+  const fit = () => {
+    const [w, h] = size(), r = stage.getBoundingClientRect(); let k = Math.min(r.width / w, r.height / h, 1.5) * 0.95;
+    if (k < 0.45) { st.k = Math.min(r.width / w, 1) * 0.95; st.x = (r.width - w * st.k) / 2; st.y = 12; } // diagrama muito alto: ajusta pela largura e deixa arrastar na vertical
+    else { st.k = k; st.x = (r.width - w * k) / 2; st.y = (r.height - h * k) / 2; }
+    apply();
+  };
+  const zoom = (f, cx, cy) => { const r = stage.getBoundingClientRect(); cx ??= r.width / 2; cy ??= r.height / 2; const k = Math.max(0.1, Math.min(6, st.k * f)); st.x = cx - (cx - st.x) * (k / st.k); st.y = cy - (cy - st.y) * (k / st.k); st.k = k; apply(); };
+  const falha = (m) => { canvas.innerHTML = `<div class="warn" style="margin:16px">${esc(m)} Veja o código Mermaid abaixo ou cole em mermaid.live.</div>`; };
+  const go = async () => {
+    if (!window.__mm) return falha(window.__mmErr ? 'Não consegui carregar o Mermaid (CDN). Verifique a internet.' : 'Mermaid ainda carregando…');
+    try {
+      const { svg } = await window.__mm.render('mm' + ++mmUid, src); canvas.innerHTML = svg;
+      const s = canvas.querySelector('svg'); const [w, h] = size(); s.style.maxWidth = 'none'; s.setAttribute('width', w); s.setAttribute('height', h); fit();
+    } catch (e) { falha('Erro ao renderizar o diagrama: ' + (e.message || e)); }
+  };
+  if (window.__mm || window.__mmErr) go(); else window.addEventListener('mm-ready', go, { once: true });
+  host.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'in') zoom(1.25); else if (a === 'out') zoom(1 / 1.25); else if (a === 'fit') fit(); else if (a === '100') { st.k = 1; st.x = 20; st.y = 20; apply(); }
+    else if (a === 'fs') { const m = $('.mmv', host); document.fullscreenElement ? document.exitFullscreen() : m.requestFullscreen?.(); setTimeout(fit, 250); }
+  });
+  let drag = null, moved = 0;
+  stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX - st.x, y: e.clientY - st.y, sx: e.clientX, sy: e.clientY }; moved = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy)); st.x = e.clientX - drag.x; st.y = e.clientY - drag.y; apply(); });
+  stage.addEventListener('pointerup', (e) => { drag = null; stage.classList.remove('drag'); if (moved < 5) inspecionar(e); });
+  stage.addEventListener('wheel', (e) => { if (!(e.ctrlKey || document.fullscreenElement)) return; e.preventDefault(); const r = stage.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  stage.addEventListener('dblclick', fit);
+  function inspecionar(e) {
+    const g = document.elementFromPoint(e.clientX, e.clientY)?.closest('.node, .cluster'); if (!g) return; // com pointer capture o e.target é o palco
+    const rot = g.textContent.trim().replace(/\s+/g, ' ');
+    const n = nodes.find((x) => x.name === rot || x.id === rot);
+    if (!n) { insp.innerHTML = `<b>${esc(rot)}</b> <span class="muted">sem nó correspondente no grafo (rótulo agregado).</span>`; return; }
+    const out = edges.filter((x) => x.from === n.id), inn = edges.filter((x) => x.to === n.id);
+    insp.innerHTML = `<b>${esc(n.name)}</b> <span class="tag">${esc(typeLabel[n.type] ?? n.type)}</span> <span class="muted">${esc(n.repo ?? '')} ${esc(n.unit ?? '')}</span><br>
+      ${out.length} saída(s), ${inn.length} entrada(s) · evidência: ${evList(n.evidence?.slice(0, 3))} <button class="b" data-det="${esc(n.id)}">Detalhes</button>`;
+  }
+}
+
+function detalhe(id) {
+  const n = byId.get(id); if (!n) return;
+  const nome = (x) => byId.get(x)?.name ?? x;
+  const row = (e, dir) => `<tr><td>${esc(dir === 'out' ? '→ ' + nome(e.to) : '← ' + nome(e.from))}</td><td>${esc(e.type)}</td><td><span class="tag ${e.confidence === 'extraido' ? 'ok' : 'warn'}">${esc(e.confidence)}</span></td><td>${evList(e.evidence)}</td></tr>`;
+  const out = edges.filter((e) => e.from === id), inn = edges.filter((e) => e.to === id);
+  abrirModal(`<h2>${esc(n.name)} <span class="tag">${esc(typeLabel[n.type] ?? n.type)}</span></h2>
+    <p class="muted">${esc(n.repo ?? '')} ${esc(n.unit ?? '')} ${n.ecosystem ? '· ' + esc(n.ecosystem) : ''}</p>
+    <h3>Evidência do componente</h3><p>${evList(n.evidence)}</p>
+    <h3>Dependências (${out.length} saída, ${inn.length} entrada)</h3>
+    ${out.length + inn.length ? `<table><tr><th>Relação</th><th>Tipo</th><th>Confiança</th><th>Evidência</th></tr>${out.map((e) => row(e, 'out')).join('')}${inn.map((e) => row(e, 'in')).join('')}</table>` : '<p class="muted">Nenhuma dependência extraída. Ausência de fato não prova ausência de relação.</p>'}`);
+}
+
+function servicos() {
+  const tipos = [...new Set(nodes.map((n) => n.type))];
+  S.tipos ??= new Set(tipos.filter((t) => t !== 'test'));
+  const q = (S.q ?? '').toLowerCase();
+  const rows = nodes.filter((n) => S.tipos.has(n.type) && (!q || `${n.name} ${n.repo} ${n.unit}`.toLowerCase().includes(q)));
+  const deg = (id) => edges.filter((e) => e.from === id).length + '/' + edges.filter((e) => e.to === id).length;
+  return `<h2>Componentes (${rows.length} de ${nodes.length})</h2>
+    <div class="chips">${tipos.map((t) => `<button data-tipo="${esc(t)}" aria-pressed="${S.tipos.has(t)}">${esc(typeLabel[t] ?? t)} (${nodes.filter((n) => n.type === t).length})</button>`).join('')}</div>
+    <input data-filtro="q" placeholder="Filtrar por nome, repo ou pasta…" value="${esc(S.q ?? '')}" style="min-width:300px;margin-bottom:10px">
+    <div class="card" style="padding:0"><table><tr><th>Nome</th><th>Tipo</th><th>Repo</th><th>Pasta</th><th>Saída/entrada</th><th>Evidência</th></tr>
+    ${rows.map((n) => `<tr class="click" data-det="${esc(n.id)}"><td><b>${esc(n.name)}</b></td><td><span class="tag" style="border-color:${typeColor[n.type] ?? 'var(--line2)'}">${esc(typeLabel[n.type] ?? n.type)}</span></td><td>${esc(n.repo ?? '')}</td><td class="mono">${esc(n.unit ?? '')}</td><td>${deg(n.id)}</td><td>${evList(n.evidence?.slice(0, 1))}</td></tr>`).join('')}</table></div>`;
+}
+
+function dependencias() {
+  const tipos = [...new Set(edges.map((e) => e.type))]; S.etipos ??= new Set(tipos.filter((t) => t !== 'references'));
+  const rows = edges.filter((e) => S.etipos.has(e.type)); const nome = (x) => byId.get(x)?.name ?? x;
+  return `<h2>Dependências (${rows.length} de ${edges.length})</h2>
+    <p class="muted"><b>extraido</b> = lido direto de um arquivo; <b>parcial</b> = ligação com parte inferida. Referências de projeto ficam ocultas por padrão (muitas).</p>
+    <div class="chips">${tipos.map((t) => `<button data-etipo="${esc(t)}" aria-pressed="${S.etipos.has(t)}">${esc(t)} (${edges.filter((e) => e.type === t).length})</button>`).join('')}</div>
+    <div class="card" style="padding:0"><table><tr><th>De</th><th>Tipo</th><th>Para</th><th>Confiança</th><th>Evidência</th></tr>
+    ${rows.map((e) => `<tr><td>${esc(nome(e.from))}</td><td>${esc(e.type)}</td><td>${esc(nome(e.to))}</td><td><span class="tag ${e.confidence === 'extraido' ? 'ok' : 'warn'}">${esc(e.confidence)}</span></td><td>${evList(e.evidence)}</td></tr>`).join('')}</table></div>
+    ${(D.graph?.unresolved ?? []).length ? `<h3>Não resolvidas</h3><pre>${esc(JSON.stringify(D.graph.unresolved, null, 2))}</pre>` : ''}`;
+}
+
+function fatos() {
+  const kinds = [...new Set(factsAll.map((f) => f.kind))].sort(); S.fkind ??= '';
+  const q = (S.fq ?? '').toLowerCase();
+  const rows = factsAll.filter((f) => (!S.fkind || f.kind === S.fkind) && (!q || `${f.file} ${f.snippet ?? ''} ${f.kind} ${JSON.stringify(f)}`.toLowerCase().includes(q)));
+  const extra = (f) => { const { kind, file, line, snippet, _repo, ...r } = f; return Object.keys(r).length ? JSON.stringify(r) : ''; };
+  return `<h2>Fatos extraídos (${fmt(rows.length)} de ${fmt(factsAll.length)})</h2>
+    <p class="muted">Tudo que o extrator determinístico leu dos arquivos, cada fato com arquivo:linha. Regex por linha, não parser: chamadas multi-linha e constantes de outro arquivo podem passar batido.</p>
+    <select data-filtro="fkind"><option value="">todos os tipos</option>${kinds.map((k) => `<option ${k === S.fkind ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>
+    <input data-filtro="fq" placeholder="Filtrar texto…" value="${esc(S.fq ?? '')}" style="min-width:280px">
+    <div class="card" style="padding:0;margin-top:10px"><table><tr><th>Tipo</th><th>Local</th><th>Dados</th></tr>
+    ${rows.slice(0, 300).map((f) => `<tr><td><span class="tag">${esc(f.kind)}</span></td><td>${evChip(`${f._repo}/${f.file}:${f.line}`)}</td><td class="mono">${esc(extra(f))}${f.snippet ? `<div class="muted">${esc(f.snippet)}</div>` : ''}</td></tr>`).join('')}</table></div>
+    ${rows.length > 300 ? `<p class="muted">Mostrando 300. Refine o filtro.</p>` : ''}`;
+}
+
+function segredos() {
+  const tot = secRepos.reduce((a, r) => a + (r.findings?.length ?? 0), 0);
+  let h = `<h2>Segredos (${tot} achado${tot === 1 ? '' : 's'})</h2><div class="warn">Somente <b>arquivo:linha e tipo</b>. O valor nunca é gravado neste pacote. Trate cada item como provável segredo real até alguém confirmar; valores padrão de exemplo (<code>.env.example</code>, compose) também aparecem.</div>`;
+  for (const r of secRepos) {
+    const by = {}; (r.findings ?? []).forEach((f) => (by[f.type] = (by[f.type] || 0) + 1));
+    h += `<div class="card"><b>${esc(r.repo)}</b> <span class="muted">ferramenta: ${esc(r.tool)}</span><div class="chips">${Object.entries(by).map(([t, n]) => `<span class="tag warn">${esc(t)} ×${n}</span>`).join('')}</div>
+      <table><tr><th>Arquivo:linha</th><th>Tipo</th></tr>${(r.findings ?? []).map((f) => `<tr><td>${evChip(`${r.repo}/${f.file}:${f.line}`)}</td><td>${esc(f.type)}</td></tr>`).join('')}</table></div>`;
+  }
+  return h;
+}
+
+function catalogo() {
+  const ks = Object.keys(D.catalog ?? {}).sort(); if (!ks.length) return '';
+  S.cat ??= ks[0]; const cur = ks.includes(S.cat) ? S.cat : ks[0];
+  const unknown = ks.filter((k) => /owner: unknown/.test(D.catalog[k])).length;
+  return `<h2>Catálogo (${ks.length} arquivos)</h2><p class="muted">Formato Backstage <code>catalog-info.yaml</code>, gerado dos fatos. ${unknown} sem dono confirmado (não há CODEOWNERS).</p>
+    <div class="split"><div class="list card" style="padding:6px">${ks.map((k) => `<button data-cat="${esc(k)}" aria-current="${k === cur}">${esc(k.replace(/\/catalog-info\.yaml$/, ''))}</button>`).join('')}</div>
+    <div class="card"><button class="b" data-copytext="cat">Copiar YAML</button><pre id="catpre">${esc(D.catalog[cur])}</pre></div></div>`;
+}
+
+function documentos() {
+  const items = [...(D.context?.md ? [{ path: 'context/CONTEXT.md', md: D.context.md }] : []), ...(D.context?.agents ? [{ path: 'context/AGENTS.snippet.md', md: D.context.agents }] : []), ...(D.docs ?? [])];
+  if (!items.length) return '<p class="muted">Sem documentos.</p>';
+  S.doc ??= items[0].path; const cur = items.find((d) => d.path === S.doc) ?? items[0];
+  return `<h2>Documentos</h2>${(D.docs ?? []).length ? '' : '<div class="warn">A pasta <code>docs/</code> está vazia: ADRs, runbooks e glossário são gerados pela skill <code>discovery-document</code> (precisa do Claude). Só o CONTEXT.md vem dos scripts.</div>'}
+    <div class="split"><div class="list card" style="padding:6px">${items.map((d) => `<button data-doc="${esc(d.path)}" aria-current="${d.path === cur.path}">${esc(d.path)}</button>`).join('')}</div><div class="card">${md(cur.md)}</div></div>`;
+}
+
+function busca() {
+  const q = (S.busca ?? '').trim().toLowerCase(); if (q.length < 2) return '<p class="muted">Digite ao menos 2 letras.</p>';
+  const ns = nodes.filter((n) => `${n.name} ${n.repo} ${n.unit}`.toLowerCase().includes(q)).slice(0, 50);
+  const fs = factsAll.filter((f) => JSON.stringify(f).toLowerCase().includes(q)).slice(0, 60);
+  const ds = []; for (const d of [{ path: 'context/CONTEXT.md', md: D.context?.md }, ...(D.docs ?? [])]) (d.md ?? '').split('\n').forEach((l, i) => { if (l.toLowerCase().includes(q) && ds.length < 40) ds.push({ p: d.path, i: i + 1, l }); });
+  return `<h2>Resultados para “${esc(S.busca)}”</h2><h3>Componentes (${ns.length})</h3>${ns.map((n) => `<div><a href="#" data-det="${esc(n.id)}">${esc(n.name)}</a> <span class="tag">${esc(typeLabel[n.type] ?? n.type)}</span> <span class="muted">${esc(n.repo ?? '')}</span></div>`).join('') || '<span class="muted">nenhum</span>'}
+    <h3>Fatos (${fs.length})</h3>${fs.map((f) => `<div>${evChip(`${f._repo}/${f.file}:${f.line}`)} <span class="tag">${esc(f.kind)}</span></div>`).join('') || '<span class="muted">nenhum</span>'}
+    <h3>Documentos (${ds.length})</h3>${ds.map((x) => `<div class="muted"><code>${esc(x.p)}:${x.i}</code> ${esc(x.l.slice(0, 160))}</div>`).join('') || '<span class="muted">nenhum</span>'}`;
+}
+
+addTab('geral', 'Visão geral', geral);
+addTab('diagramas', 'Diagramas', diagramas, (D.diagrams ?? []).length > 0);
+addTab('servicos', 'Componentes', servicos, nodes.length > 0);
+addTab('deps', 'Dependências', dependencias, edges.length > 0);
+addTab('fatos', 'Fatos', fatos, factsAll.length > 0);
+addTab('segredos', 'Segredos', segredos, secRepos.length > 0);
+addTab('catalogo', 'Catálogo', catalogo, Object.keys(D.catalog ?? {}).length > 0);
+addTab('docs', 'Documentos', documentos);
+addTab('busca', 'Busca', busca);
+
+const S = { tab: 'geral' };
+function render() {
+  const t = TABS.find((x) => x.id === S.tab) ?? TABS[0]; S.tab = t.id;
+  $('#tabs').innerHTML = TABS.filter((x) => x.id !== 'busca' || S.busca).map((x) => `<button role="tab" data-tab="${x.id}" aria-selected="${x.id === t.id}">${esc(x.nome)}</button>`).join('');
+  $('#view').innerHTML = t.fn();
+  history.replaceState(null, '', '#' + t.id);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab],[data-diag],[data-tipo],[data-etipo],[data-ev],[data-det],[data-cat],[data-doc],[data-copy],[data-copytext],[data-close]'); if (!t) { if (e.target.id === 'modal') fechar(); return; }
+  const d = t.dataset; if (e.target.closest('a')) e.preventDefault();
+  if ('close' in d) return fechar();
+  if (d.ev) return mostrarEvid(d.ev);
+  if (d.det) { detalhe(d.det); return; }
+  if (d.copy) { navigator.clipboard?.writeText(d.copy); t.textContent = 'Copiado'; return; }
+  if ('copytext' in d) { navigator.clipboard?.writeText($('#catpre').textContent); t.textContent = 'Copiado'; return; }
+  if (d.tab) S.tab = d.tab;
+  else if (d.diag) S.diag = +d.diag;
+  else if (d.tipo) { S.tipos.has(d.tipo) ? S.tipos.delete(d.tipo) : S.tipos.add(d.tipo); }
+  else if (d.etipo) { S.etipos.has(d.etipo) ? S.etipos.delete(d.etipo) : S.etipos.add(d.etipo); }
+  else if (d.cat) S.cat = d.cat; else if (d.doc) S.doc = d.doc;
+  render();
+});
+document.addEventListener('input', (e) => { const k = e.target.dataset?.filtro; if (!k) return; S[k] = e.target.value; const pos = e.target.selectionStart; render(); const el = $(`[data-filtro="${k}"]`); if (el && el.tagName === 'INPUT') { el.focus(); el.setSelectionRange(pos, pos); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+let to; $('#busca').addEventListener('input', (e) => { clearTimeout(to); to = setTimeout(() => { S.busca = e.target.value; S.tab = S.busca ? 'busca' : 'geral'; render(); }, 200); });
+
+$('#titulo').textContent = 'Discovery' + (cfg.empresa ? ' · ' + cfg.empresa : '');
+$('#meta').textContent = `gerado em ${D.generatedAt ? new Date(D.generatedAt).toLocaleString('pt-BR') : '?'} · modo ${cfg.modo ?? '?'}`;
+document.title = $('#titulo').textContent;
+const h0 = location.hash.slice(1); if (TABS.some((x) => x.id === h0 && x.id !== 'busca')) S.tab = h0;
+render();
+</script>
+</body>
+</html>

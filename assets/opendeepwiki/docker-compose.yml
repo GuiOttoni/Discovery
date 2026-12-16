@@ -1,0 +1,36 @@
+# OpenDeepWiki como camada OPCIONAL de leitura humana. NÃO é parte do pacote de contexto.
+# Isto é um ARQUIVO DE OVERRIDE: use junto com o compose.yaml do próprio projeto (clonado de
+# https://github.com/AIDotNet/OpenDeepWiki). O README do projeto manda editar o compose.yaml dele e
+# subir com `docker compose up -d --build`; este plugin não embute nem reescreve o projeto.
+#
+#   git clone https://github.com/AIDotNet/OpenDeepWiki.git && cd OpenDeepWiki
+#   docker compose -f compose.yaml -f <caminho-deste-arquivo> up -d --build
+#
+# Variáveis vêm do ambiente/.env (nunca escreva chaves aqui):
+#   JWT_SECRET_KEY   gere com: openssl rand -base64 48
+#   LLM_ENDPOINT, LLM_API_KEY, LLM_MODEL   provedor APROVADO pela política de dados da empresa
+#   DISCOVERY_REPOS_DIR   pasta dos repos (montada somente leitura)
+#
+# STATUS: NÃO VERIFICADO. Nomes de serviço e de variáveis abaixo vêm do README (lido em 2026-12-12);
+# nenhum container foi subido e o compose.yaml real do projeto não foi lido.
+services:
+  opendeepwiki:                       # nome do serviço conforme o README: NÃO VERIFICADO contra o compose.yaml real
+    environment:
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?defina JWT_SECRET_KEY}
+      - CHAT_API_KEY=${LLM_API_KEY:?defina LLM_API_KEY}
+      - ENDPOINT=${LLM_ENDPOINT:?defina LLM_ENDPOINT}
+      - CHAT_REQUEST_TYPE=OpenAI      # README: valor de exemplo; ajuste ao provedor
+      - WIKI_CATALOG_MODEL=${LLM_MODEL:?defina LLM_MODEL}
+      - WIKI_CATALOG_ENDPOINT=${LLM_ENDPOINT}
+      - WIKI_CATALOG_API_KEY=${LLM_API_KEY}
+      - WIKI_CATALOG_REQUEST_TYPE=OpenAI
+      - WIKI_CONTENT_MODEL=${LLM_MODEL}
+      - WIKI_CONTENT_ENDPOINT=${LLM_ENDPOINT}
+      - WIKI_CONTENT_API_KEY=${LLM_API_KEY}
+      - WIKI_CONTENT_REQUEST_TYPE=OpenAI
+      - WIKI_LANGUAGES=pt-br,en
+      - WIKI_PARALLEL_COUNT=2
+    volumes:
+      # NÃO VERIFICADO: o README cita importar "approved local directories", mas não diz como aprovar
+      # nem em que caminho do container. Montamos somente leitura em /discovery-repos como ponto de partida.
+      - ${DISCOVERY_REPOS_DIR:?defina DISCOVERY_REPOS_DIR}:/discovery-repos:ro
