@@ -168,8 +168,8 @@ test('modo somente-metadados: facts sem snippets por padrão', () => {
 test('context-pack respeita o orçamento e verify-evidence aprova o CONTEXT.md', () => {
   const r = runJson('context-pack', '--out', ws, '--budget', '2000');
   assert.ok(r.approxTokens <= 2000);
-  const small = runJson('context-pack', '--out', ws, '--budget', '120');
-  assert.ok(small.approxTokens <= 130 && small.droppedSections.length > 0);
+  const small = runJson('context-pack', '--out', ws, '--budget', '220');
+  assert.ok(small.approxTokens <= 220 && small.droppedSections.length > 0);
   runJson('context-pack', '--out', ws, '--budget', '2000');
   const vr = verifyEvidence(join(ws, 'context', 'CONTEXT.md'), company, { strict: true }); assert.deepEqual(vr.errors, []);
   assert.ok(existsIn(join(ws, 'context', 'AGENTS.snippet.md')));

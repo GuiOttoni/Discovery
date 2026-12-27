@@ -643,7 +643,9 @@ export function verifyEvidence(target, base, { strict = false } = {}) {
 }
 
 // ───────────────────────── context-pack ─────────────────────────
-export function contextPack(ws, budgetTokens = 2000) {
+// Português gasta mais tokens que inglês: 2,2 caracteres por token, medido no Claude Haiku 5.5. A conta comum (4) estourava o orçamento em ~80%.
+const CHARS_TOKEN = 2.2;
+export function contextPack(ws, budgetTokens = 3000) {
   const cfg = existsSync(join(ws, 'discovery.config.json')) ? lerJson(join(ws, 'discovery.config.json')) : {};
   const inv = existsSync(join(ws, 'inventory.json')) ? lerJson(join(ws, 'inventory.json')) : { repos: [] };
   const g = existsSync(join(ws, 'graph.json')) ? lerJson(join(ws, 'graph.json')) : { nodes: [], edges: [], flows: [], unresolved: [] };
@@ -658,13 +660,13 @@ export function contextPack(ws, budgetTokens = 2000) {
   sec.push([4, `## Infraestrutura\n\n${g.nodes.filter((n) => !['service', 'library'].includes(n.type)).map((n) => `- ${n.type}: ${n.name}. ${cite(n.evidence[0])}`).join('\n') || '_(nenhuma)_'}\n`]);
   sec.push([5, `## Lacunas\n\n- ${g.unresolved.length} referências a host sem destino resolvido (veja \`graph.json\` > unresolved).\n- Donos/times, ciclo de vida e regras de negócio NÃO CONFIRMADO onde não houver CODEOWNERS/catálogo.\n`]);
   sec.push([6, `## Onde olhar\n\n${docs.map((d) => `- \`${d.path}\` — ${d.title}`).join('\n') || '_(documentação ainda não gerada: rode discovery-document)_'}\n`]);
-  const maxChars = budgetTokens * 4; let keep = [...sec]; const dropped = [];
+  const maxChars = Math.floor(budgetTokens * CHARS_TOKEN); let keep = [...sec]; const dropped = [];
   const size = (a) => a.reduce((n, s) => n + s[1].length, 0);
   while (size(keep) > maxChars - 170 && keep.length > 1) { const worst = keep.reduce((a, b) => (b[0] > a[0] ? b : a)); keep = keep.filter((s) => s !== worst); dropped.push(worst[0]); }
   let md = keep.sort((a, b) => a[0] - b[0]).map((s) => s[1]).join('\n');
   if (md.length > maxChars) md = md.slice(0, maxChars - 60) + '\n\n_(truncado pelo orçamento)_\n';
   if (dropped.length) md += `\n_Seções omitidas pelo orçamento de ${budgetTokens} tokens: prioridades ${dropped.join(', ')}. Veja index.json._\n`;
-  const idx = { schema: 'discovery.index/1', generatedAt: new Date().toISOString(), empresa: cfg.empresa || null, modo: cfg.modo || null, budgetTokens, approxTokens: Math.ceil(md.length / 4), droppedSections: dropped, repos: inv.repos.map((r) => ({ name: r.name, head: r.head, languages: r.languages, owners: r.owners[0]?.owners || [] })), services: svcs.map((s) => ({ id: s.id, name: s.name, repo: s.repo, unit: s.unit, evidence: s.evidence[0] || null })), docs, files: ['graph.json', 'inventory.json', 'catalog/', 'diagrams/'] };
+  const idx = { schema: 'discovery.index/1', generatedAt: new Date().toISOString(), empresa: cfg.empresa || null, modo: cfg.modo || null, budgetTokens, approxTokens: Math.ceil(md.length / CHARS_TOKEN), droppedSections: dropped, repos: inv.repos.map((r) => ({ name: r.name, head: r.head, languages: r.languages, owners: r.owners[0]?.owners || [] })), services: svcs.map((s) => ({ id: s.id, name: s.name, repo: s.repo, unit: s.unit, evidence: s.evidence[0] || null })), docs, files: ['graph.json', 'inventory.json', 'catalog/', 'diagrams/'] };
   const agents = `## Contexto da empresa (gerado por Discovery)\n\nLeia \`${posix.join('.discovery', 'context', 'CONTEXT.md')}\` antes de mexer em qualquer serviço. Use \`.discovery/graph.json\` para dependências (cada aresta tem evidência).\nNão afirme relações entre serviços sem citar \`repo/arquivo:linha\`; marque o resto como INFERIDO.\nPara atualizar: \`node scripts/discovery.mjs refresh <pasta>\` e reexecute só os repositórios listados.\n`;
   return { md, idx, agents };
 }
@@ -818,7 +820,7 @@ function main(argv) {
       const r = verifyEvidence(t, base, { strict: !!flags.strict }); log(r); if (!r.ok) process.exit(1); return;
     }
     case 'context-pack': {
-      const ws = wsOf(flags); const r = contextPack(ws, +(flags.budget || 2000));
+      const ws = wsOf(flags); const r = contextPack(ws, +(flags.budget || 3000));
       writeOut(join(ws, 'context', 'CONTEXT.md'), r.md); writeOut(join(ws, 'context', 'index.json'), r.idx); writeOut(join(ws, 'context', 'AGENTS.snippet.md'), r.agents);
       return log({ context: join(ws, 'context', 'CONTEXT.md'), approxTokens: r.idx.approxTokens, budgetTokens: r.idx.budgetTokens, droppedSections: r.idx.droppedSections });
     }

@@ -7,12 +7,12 @@ description: Empacota o resultado para uso: CONTEXT.md curto (dentro de um orça
 
 ```bash
 S="${CLAUDE_PLUGIN_ROOT}/scripts/discovery.mjs"
-node "$S" context-pack --out "<saida>" --budget 2000     # context/CONTEXT.md, index.json, AGENTS.snippet.md
+node "$S" context-pack --out "<saida>" --budget 3000     # context/CONTEXT.md, index.json, AGENTS.snippet.md
 node "$S" verify-evidence "<saida>/context/CONTEXT.md" --root "<base>"
 node "$S" viewer --out "<saida>"                         # index.html: leitura humana, um arquivo só
 ```
 
-`--budget` é em tokens aproximados (caracteres/4). Quando estoura, o script **descarta seções inteiras por prioridade** (do fim para o começo) e diz quais em `droppedSections`; nunca corta no meio de uma afirmação.
+`--budget` é em tokens aproximados (2,2 caracteres por token, medido em português). Quando estoura, o script **descarta seções inteiras por prioridade** (do fim para o começo) e diz quais em `droppedSections`; nunca corta no meio de uma afirmação.
 
 ## O pacote
 

@@ -104,7 +104,7 @@ node scripts/discovery.mjs graph --out .discovery                        # graph
 node scripts/discovery.mjs catalog --out .discovery                      # catalog/<servico>/catalog-info.yaml
 node scripts/discovery.mjs er schema.json --out er.mmd                   # tbls JSON ou formato simples -> erDiagram
 node scripts/discovery.mjs verify-evidence <docs|graph.json> [--root base] [--strict]
-node scripts/discovery.mjs context-pack --out .discovery --budget 2000
+node scripts/discovery.mjs context-pack --out .discovery --budget 3000
 node scripts/discovery.mjs refresh <pasta> --out .discovery [--write]
 node scripts/discovery.mjs viewer --out .discovery                        # gera .discovery/index.html (leitura humana)
 node --test tests/discovery.test.mjs
